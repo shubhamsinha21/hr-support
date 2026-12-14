@@ -1,0 +1,40 @@
+### Document upload & ingestion
+
+-> upload pdf/text and supported docs directly to S3 using presigned URL's
+-> the ingestion worker extracts text, chunks it, generates Embeddings, indexes, Pinecone vectors and track status
+
+### Enterprise RAG chat
+
+-> ask natural language questions
+-> langgraph retrieves relevant Pinecone context and uses Bedrock Nova lite to generate document-grounded responses, with source references where available
+
+### Persistent conversation memory
+
+-> store chat messages in PostgresSQL and use recent conversation to understand follow up questions
+
+### Input and output guardrails
+
+-> apply deterministic checks to detect selected prompt-injection patterns,
+-> requests for secrets and potentially unsafe generated output.
+
+### Human-in-the-loop (HITL)
+
+-> route sensitive requests such as document deletion or policy modifications to a pending approval queue.
+-> Administrators can approve or reject requets in the dashboard.
+
+### Audit trail & feedback
+
+-> record application events and approval decisions in PostgresSQL
+-> capture user feedback for review and improvement.
+
+### Observability with Glassflow Rius
+
+-> instrument langgraph nodes, document ingestion, pinecone operations
+-> and bedrock calls to inspect execution traces, latency and errors
+-> sensitive content capture can be disabled
+
+### Dashboard & usability
+
+-> provide chat, document upload, approvals and metrics views
+-> keep chat at a fixed height with scrollable message history and auto-scroll to new messages
+
