@@ -44,3 +44,28 @@
 | **Deterministic Python Guardrails** | Screens selected input/output patterns; not a substitute for comprehensive security controls. |
 | **Ingestion Worker (`worker/ingest.py`)** | Extracts text, chunks documents, generates embeddings, and updates indexes and processing statuses. |
 
+### 6. System Architecture
+
+![System architecture design](docs/images/System-Architecture.png)
+
+#### How the Architecture works
+
+**Ingestion**:
+- A user uploads a document to S3.
+- the ingestion worker extracts and chunks text, requests Titan embeddings
+- stores vectors in Pinecone, and updates doc metadata/status in PostgreSQL
+
+**Chat**:
+- a user question reaches fastapi and langgraph.
+- the workflow consults conversation history, retrieves relevant Pinecone chunks
+- invokes Nova lite, applies guardrails and returns a grounded response,
+- sensitive req can create HITL approval records instead of immediately performing the requested action
+
+**Observability**:
+- GlassFlow Rius receives traces from explicit operations.
+- tracing should avoid exporting sensitive docs or prompt content by default
+
+
+
+
+
