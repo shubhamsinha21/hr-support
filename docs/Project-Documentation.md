@@ -46,7 +46,7 @@
 
 ### 6. System Architecture
 
-![System architecture design](docs/images/System-architecture.png)
+![System architecture design](images/System-architecture.png)
 
 #### How the Architecture works
 
