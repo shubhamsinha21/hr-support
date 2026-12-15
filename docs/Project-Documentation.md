@@ -65,7 +65,9 @@
 - GlassFlow Rius receives traces from explicit operations.
 - tracing should avoid exporting sensitive docs or prompt content by default
 
+### 7. Deployment Architecture
 
+![Deployment architecture design](images/Deployment-architecture.png)
 
 
 
