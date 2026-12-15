@@ -31,10 +31,13 @@
 ### 5. Technology Stack
 
 ```
-Python + fastapi: backend API's for chat uploads, ingestion triggers, approvals and metrics
 
-Html + css + js: Browser dashboard with chat, upload, approvals and scrollable history
+**Tech**                    **Purpose**
 
-Langgraph: orchaestrates retrieva, memory, guardrails, model calls and HITL routing
+Python + fastapi ->  backend API's for chat uploads, ingestion triggers, approvals and metrics
+
+Html + css + js ->  Browser dashboard with chat, upload, approvals and scrollable history
+
+Langgraph ->  orchaestrates retrieva, memory, guardrails, model calls and HITL routing
 
 ```
