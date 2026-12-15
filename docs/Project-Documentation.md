@@ -65,9 +65,16 @@
 - GlassFlow Rius receives traces from explicit operations.
 - tracing should avoid exporting sensitive docs or prompt content by default
 
-### 7. Deployment Architecture
+### 7. Workflow Architecture
+
+![Workflow architecture design](images/Workflow-architecture.png)
+
+
+### 8. Deloyment Architecture
 
 ![Deployment architecture design](images/Deployment-architecture.png)
+
+
 
 
 
