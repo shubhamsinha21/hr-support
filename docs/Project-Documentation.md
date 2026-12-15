@@ -30,14 +30,17 @@
 
 ### 5. Technology Stack
 
-```
+| Technology | Purpose |
+|---|---|
+| **Python + FastAPI** | Backend APIs for chat, file uploads, ingestion triggers, approvals, and metrics. |
+| **HTML + CSS + JavaScript** | Browser dashboard with chat, document uploads, approvals, and scrollable conversation history. |
+| **LangGraph** | Orchestrates retrieval, memory, guardrails, model calls, and Human-in-the-Loop (HITL) routing. |
+| **Amazon S3** | Stores documents; browser uploads are handled through pre-signed URLs. |
+| **Amazon Bedrock Titan Embeddings V2** | Converts document chunks and queries into semantic vectors (1024 dimensions). |
+| **Amazon Bedrock Nova Lite** | Generates responses using retrieved enterprise context. |
+| **Pinecone** | Stores embeddings and retrieves semantically similar document chunks. |
+| **Render PostgreSQL** | Persists document metadata, conversations, approvals, feedback, and audit events. |
+| **GlassFlow Rius** | Traces agent, ingestion, model, and retrieval operations. |
+| **Deterministic Python Guardrails** | Screens selected input/output patterns; not a substitute for comprehensive security controls. |
+| **Ingestion Worker (`worker/ingest.py`)** | Extracts text, chunks documents, generates embeddings, and updates indexes and processing statuses. |
 
-**Tech**                    **Purpose**
-
-Python + fastapi ->  backend API's for chat uploads, ingestion triggers, approvals and metrics
-
-Html + css + js ->  Browser dashboard with chat, upload, approvals and scrollable history
-
-Langgraph ->  orchaestrates retrieva, memory, guardrails, model calls and HITL routing
-
-```
