@@ -29,3 +29,22 @@ embedding_data = json.loads(
 )
 
 print("Embedding dimension:", len(embedding_data["embedding"]))
+
+# Test 2: Amazon Nova Lite
+chat_response = client.converse(
+    modelId=os.getenv("BEDROCK_CHAT_MODEL"),
+    messages=[
+        {
+            "role": "user",
+            "content": [
+                {"text": "Explain RAG in one sentence."}
+            ]
+        }
+    ],
+    inferenceConfig={"maxTokens": 200}
+)
+
+print(
+    "Nova Response:",
+    chat_response["output"]["message"]["content"]["text"]
+)
