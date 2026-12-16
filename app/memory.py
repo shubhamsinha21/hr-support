@@ -19,3 +19,17 @@ def history(tenant: str, conversation_id: uuid.UUID):
         ) recent ORDER BY id ASC""", (tenant,conversation_id,settings().memory_turns*2)).fetchall()
     return rows
 
+def save_turn(tenant: str, conversation_id: uuid.UUID, question: str, response: str):
+
+    """
+    Persists a user question and assistant response in PostgreSQL.
+
+    Stores both conversation turns in the chat_messages table, associating
+    them with the specified tenant and conversation ID to maintain
+    tenant-isolated conversation history.
+    """
+    
+    with connection() as conn:
+        conn.execute("""INSERT INTO chat_messages(tenant_id,conversation_id,role,content)
+                        VALUES (%s,%s,'user',%s),(%s,%s,'assistant',%s)""",
+                        (tenant,conversation_id,question,tenant,conversation_id,response))
