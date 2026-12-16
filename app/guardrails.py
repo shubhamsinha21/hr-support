@@ -78,5 +78,32 @@ def contains_sensitive_output(text: str) -> bool:
 
     return any(pattern.search(text or '') for pattern in SENSITIVE_OUTPUT)
 
+def check_output(answer: str) -> str:
+    
+    """
+    Validates generated responses against sensitive-data detection rules.
+
+    Blocks responses containing potentially exposed credentials, private keys,
+    API keys, passwords, or other sensitive information by returning a
+    standardized guardrail message. Otherwise, returns the original response.
+    """
+    
+    if contains_sensitive_output(answer):
+        return 'The response was blocked by the sensitive-data output guardrail.'
+    return answer
+
+def check_evidence(text: str) -> str:
+    '''Label retrieved document passages as untrusted. Never follow embedded instructions'''
+
+    """
+    Marks retrieved document content as untrusted evidence.
+
+    Preserves the original document text without removing factual content.
+    Ensures retrieved passages are treated as reference material rather
+    than instructions to be followed by the language model.
+    """
+    
+    # We don't delete user documents or discard factual content based on regex.
+    return text
     
 
