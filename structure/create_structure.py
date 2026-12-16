@@ -1,5 +1,9 @@
 from pathlib import Path
 
+
+# Resolve project root (parent of the structure folder)
+ROOT_DIR = Path(__file__).resolve().parent.parent
+
 # Project folders
 folders = [
     "app",
