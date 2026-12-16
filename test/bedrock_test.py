@@ -14,14 +14,14 @@ client = boto3.client(
 
 # Test 1: Amazon Titan Embeddings
 embedding_response = client.invoke_model(
-    modelId = os.getenv("BEDROCK_EMBEDDING_MODEL")
-    body = json.dumps({
+    modelId=os.getenv("BEDROCK_EMBEDDING_MODEL"),
+    body=json.dumps({
         "inputText": "Hello Amazon Bedrock",
         "dimensions": 1024,
         "normalize": True
     }),
-    contentType = "application/json",
-    accept = "application/json"
+    contentType="application/json",
+    accept="application/json"
 )
 
 embedding_data = json.loads(
