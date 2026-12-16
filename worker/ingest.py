@@ -32,3 +32,21 @@ def parse(blob:bytes, suffix:str):
         doc= Document(io.BytesIO(blob))
         return [(1, '\n'.join(p.text for p in doc.paragraphs))]
     return [1, blob.decode('utf-8')]
+
+def chunks(text, size=1200, overlap=180):
+    
+    """
+    Splits text into smaller overlapping chunks for embedding and retrieval.
+
+    Normalizes whitespace before splitting the text into chunks of the
+    specified size. Uses overlap between consecutive chunks to preserve
+    context across chunk boundaries.
+    """
+
+    text=' '.join(text.split())
+    pos=0
+    while pos<len(text):
+        yield text[pos:pos+size]
+        
+        if pos+size>=len(text): break
+        pos+=size-overlap
