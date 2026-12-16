@@ -57,3 +57,16 @@
 
 - for providing only specofic permissions, we have IAM
 - identity access management (used to provide specific permissions to the application)
+
+**POINTS**
+
+- Logged in render cloud and created a database
+- For the database URL, we dont need to give double quotation "" ""
+- In render, you cannot see tables and database. so you need a 3rd party client (pgadmin)
+- Inside vs code, we will connect database to PgAdmin
+- INSTALLED IN VS CODE **SQLTools PostgreSQL/Cockroach**
+- INSTALLED IN VD CODE **SQLTools**
+
+- we have connected to our postresSQL via vs code.
+- we can view everything like schema, event triggers, etc on client mode
+- we are unable to do so over server (render)
