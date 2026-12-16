@@ -1,3 +1,5 @@
+## Application Functionalities
+
 ### Document upload & ingestion
 
 -> upload pdf/text and supported docs directly to S3 using presigned URL's
@@ -37,4 +39,22 @@
 
 -> provide chat, document upload, approvals and metrics views
 -> keep chat at a fixed height with scrollable message history and auto-scroll to new messages
+
+## AWS
+
+- In aws you have differennt services like: 
+1. s3 service
+2. bedrock service
+3. ec2 instance
+4. database service
+5. etc
+
+- i dont need all EC2 services, rather i need only:
+1. ec2 instance 
+2. bedrock service
+3. s3 bucket
+4. ecr
+
+- for providing only specofic permissions, we have IAM
+- identity access management (used to provide specific permissions to the application)
 
