@@ -58,3 +58,6 @@ def main():
     except Exception as exc:
         print(f'ERROR: Database initialization failed: {type(exc).__name__}: {exc}')
         return 1
+    
+    if __name__ == '__main__':
+        sys.exit(main())
