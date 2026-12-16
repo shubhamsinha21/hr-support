@@ -33,3 +33,18 @@ def save_turn(tenant: str, conversation_id: uuid.UUID, question: str, response: 
         conn.execute("""INSERT INTO chat_messages(tenant_id,conversation_id,role,content)
                         VALUES (%s,%s,'user',%s),(%s,%s,'assistant',%s)""",
                         (tenant,conversation_id,question,tenant,conversation_id,response))
+        
+def list_messages(tenant: str, conversation_id: uuid.UUID):
+
+    """
+    Retrieves conversation messages for a specific tenant and conversation.
+
+    Fetches up to 100 messages from PostgreSQL in chronological order,
+    including the message role, content, and creation timestamp.
+    Ensures conversation data remains tenant-isolated.
+    """
+
+    with connection() as conn:
+        return conn.execute("""SELECT role,content,created_at FROM chat_messages
+          WHERE tenant_id=%s AND conversation_id=%s ORDER BY id ASC LIMIT 100""",
+          (tenant, conversation_id)).fetchall()
