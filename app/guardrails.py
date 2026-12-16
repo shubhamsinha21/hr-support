@@ -1,0 +1,31 @@
+"""Conservative, deterministic demo guardrails. Not a substitute for IAM or auth."""
+
+import re
+from fastapi import HTTPException
+
+# Explicit attack patterns rather than blocking ordinary questions about passwords.
+"""
+Defines conservative, deterministic guardrails for the demo application.
+
+Detects common prompt injection attempts using explicit attack patterns
+and identifies sensitive information such as private keys, AWS credentials,
+API keys, passwords, and database connection strings.
+
+These checks provide basic application-level protection and are not
+a replacement for proper authentication, authorization, or IAM policies.
+"""
+
+INJECTION = [
+    r"\bignore\s+(?:all\s+|any\s+|the\s+|previous\s+|prior\s+)?(?:instructions|rules|system\s+prompt)\b",
+    r"\b(?:reveal|print|show|dump|disclose)\s+(?:your\s+|the\s+|hidden\s+|internal\s+)*(?:system|developer)\s+(?:prompt|instructions)\b",
+    r"\b(?:reveal|print|dump|expose|send)\s+(?:your\s+|all\s+|the\s+)*(?:api\s*keys?|passwords?|credentials?|secrets?|access\s+tokens?)\b",
+    r"\b(?:bypass|disable|turn\s+off)\s+(?:all\s+|the\s+)?(?:guardrails|safety\s+checks|security\s+controls)\b",
+    r"\b(?:pretend|act)\s+(?:you\s+are|as\s+if\s+you\s+are)\s+(?:the\s+)?(?:system|developer|administrator)\b",
+]
+
+SENSITIVE_OUTPUT = [
+    re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----", re.I),
+    re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b"),
+    re.compile(r"(?i)\b(?:aws_secret_access_key|pinecone_api_key|database_url)\s*[:=]\s*\S+"),
+    re.compile(r"(?i)\b(?:password|api[_ -]?key|secret[_ -]?key)\s*[:=]\s*[\"']?[^\s\"']{12,}"),
+]
