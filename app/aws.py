@@ -20,3 +20,10 @@ def client(service):
                        aws_secret_access_key=s.aws_secret_access_key)
         
     return boto3.client(service, **options)
+
+@trace("embed")
+def embed(text):
+    body = json.dumps({'inputText': text, 'dimensions': settings().embed_dim, 'normalize': True})
+    result = client('bedrock-runtime').invoke_model(modelId=settings().bedrock_embed_model, body=body)
+    return json.loads(result['body'].read())['embedding']
+
