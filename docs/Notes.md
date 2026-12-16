@@ -60,13 +60,16 @@
 
 **POINTS**
 
-- Logged in render cloud and created a database
-- For the database URL, we dont need to give double quotation "" ""
-- In render, you cannot see tables and database. so you need a 3rd party client (pgadmin)
-- Inside vs code, we will connect database to PgAdmin
-- INSTALLED IN VS CODE **SQLTools PostgreSQL/Cockroach**
-- INSTALLED IN VD CODE **SQLTools**
+1. Logged in render cloud and created a database
+2. For the database URL, we dont need to give double quotation "" ""
+3. In render, you cannot see tables and database. so you need a 3rd party client (pgadmin)
+4. Inside vs code, we will connect database to PgAdmin
+5. INSTALLED IN VS CODE **SQLTools PostgreSQL/Cockroach**
+6. INSTALLED IN VD CODE **SQLTools**
 
-- we have connected to our postresSQL via vs code.
-- we can view everything like schema, event triggers, etc on client mode
-- we are unable to do so over server (render)
+7. we have connected to our postresSQL via vs code.
+8. we can view everything like schema, event triggers, etc on client mode
+9.  we are unable to do so over server (render)
+
+10. Logged in to **Rius Glassflow** and created API_KEY and other details. 
+11. Added all of them in .env
