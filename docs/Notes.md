@@ -57,4 +57,3 @@
 
 - for providing only specofic permissions, we have IAM
 - identity access management (used to provide specific permissions to the application)
-
