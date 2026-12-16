@@ -51,3 +51,32 @@ def classify_input(question: str) -> str | None:
         return 'prompt_injection_or_secret_request'
     return None
 
+def check_input(question:str) -> str:
+    
+    """
+    Validates user input against configured guardrails.
+
+    Uses the input classifier to detect empty input and potential prompt
+    injection attempts. Raises an HTTP 400 exception when input is blocked;
+    otherwise, returns the validated question.
+    """
+    
+    reason = classify_input(question)
+    if reason:
+        raise HTTPException(status_code=400, detail=f'nput guardrail blocked this request ({reason}).')
+    return question
+
+def contains_sensitive_output(text: str) -> bool:
+    
+    """
+    Checks generated text for potentially exposed sensitive information.
+
+    Scans the output against predefined patterns for private keys,
+    credentials, API keys, passwords, and other secrets.
+    Returns True if sensitive information is detected, otherwise False.
+    """
+
+    return any(pattern.search(text or '') for pattern in SENSITIVE_OUTPUT)
+
+    
+
