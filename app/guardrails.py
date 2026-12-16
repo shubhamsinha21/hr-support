@@ -29,3 +29,25 @@ SENSITIVE_OUTPUT = [
     re.compile(r"(?i)\b(?:aws_secret_access_key|pinecone_api_key|database_url)\s*[:=]\s*\S+"),
     re.compile(r"(?i)\b(?:password|api[_ -]?key|secret[_ -]?key)\s*[:=]\s*[\"']?[^\s\"']{12,}"),
 ]
+
+class GuardrailBlocked(ValueError):
+    pass
+
+def classify_input(question: str) -> str | None:
+    
+    """
+    Defines a custom exception for blocked guardrail operations and classifies
+    user input against basic validation and prompt injection rules.
+
+    Rejects empty or whitespace-only input and detects suspicious requests
+    involving instruction manipulation or attempts to access secrets.
+    Returns a reason code when input is blocked, otherwise returns None.
+    """
+
+    if not question or not question.strip():
+        return 'empty_input'
+    
+    if any(re.search(pattern, question, re.I) for pattern in INJECTION):
+        return 'prompt_injection_or_secret_request'
+    return None
+
