@@ -78,3 +78,26 @@ def validate(s): return {'answer':check_output(s['answer'])}
 """
 Checks the generated answer for sensitive information before returning it.
 """
+
+# Edges
+
+def make_graph():
+    
+    """
+    Builds and compiles the LangGraph workflow with retrieval, generation, and validation nodes.
+    Routes requests based on evidence availability and returns the compiled graph.
+    """
+    
+    g = StateGraph(State)
+    for name, fn in [('guard', guard), ('retrrieve'), ('no_evidence',no_evidence),('generate',generate),('validate',validate)]: 
+        g.add_node(name, fn)
+        g.add_edge(START, 'guard')
+        g.add_edge('guard','retrieve')
+        g.add_conditional_edges('retrieve', route, {'generate': 'generate', 'no_evidence':'no_evidence'})
+        g.add_edge('generate', 'validate')
+        g.add_edge('validate',END)
+        g.add_edge('no_evidence',END)
+        
+        return g.compile()
+    
+graph = make_graph()
