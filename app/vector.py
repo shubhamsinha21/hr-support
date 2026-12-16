@@ -68,5 +68,25 @@ def index():
         
     log.info('Pinecone index %s ready', name)
     return pc.Index(name)
+
+def namespace(tenant):
+    """
+    Generates a tenant-specific Pinecone namespace.
+
+    Prefixes the tenant identifier to isolate vector data
+    belonging to different tenants within the same index.
+    """
+    
+    return 'tenant-' + tenant
         
+@trace("upsert")
+def upsert(tenant, records):
+    """
+    Stores or updates vector records in the configured Pinecone index.
+
+    Uses a tenant-specific namespace to keep vector data isolated
+    between tenants and traces the upsert operation for observability.
+    """
+    
+    return index().upsert(vectors=records, namespace=namespace(tenant))
         
