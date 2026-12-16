@@ -47,3 +47,34 @@ def retrieve(s):
 
     sources=[{'index':i+1,'document_id':h['metadata'].get('document_id',''),'title':h['metadata'].get('title',''), 'page':h['metadata'].get('page',1),'excerpt':h['metadata'].get('text','')[:320]} for i,h in enumerate(hits)]
     return {'passages':hits,'sources':sources}
+
+def route(s): return 'generate' if s['passages'] else 'no_evidence'
+"""
+Routes the workflow based on whether relevant document passages were retrieved.
+"""
+
+
+@trace("no_evidence")
+def no_evidence(s):
+    """
+    Returns a fallback response when no authorized supporting evidence is found.
+    """
+    
+    return {
+        'answer': 'I could not find supporting evidence in documents you are authorized to access.','status':'no_evidence'
+    }
+    
+@trace("generate")
+def generate(s):
+    """
+    Generates an evidence-grounded answer using retrieved passages and conversation history.
+    """
+    
+    evidence='\n\n'.join(f'[{i+1}] {h["metadata"].get("title", "Document")}, page {h["metadata"].get("page",1)}: {h["metadata"].get("text", "")}' for i,h in enumerate(s['passages']))
+    return {'answer': answer(s['question'], evidence, s.get('history', [])), 'status': "answered"}
+
+@trace("validate")
+def validate(s): return {'answer':check_output(s['answer'])}
+"""
+Checks the generated answer for sensitive information before returning it.
+"""
