@@ -90,3 +90,34 @@ def upsert(tenant, records):
     
     return index().upsert(vectors=records, namespace=namespace(tenant))
         
+@trace("search")
+def search(tenant, vector, groups, owner, limit=5):
+    
+    """
+    Performs tenant-scoped semantic search in Pinecone with access control.
+
+    Retrieves the most relevant vector records using the supplied query
+    embedding and applies ACL filters based on allowed groups or document
+    ownership. Returns matching document IDs, similarity scores, and metadata.
+    """
+
+    acl = {'$or': [{'allowed_groups': {'$in': list(groups)}},
+                   {'owner_sub': {'$eq': owner}}]}
+    
+    result = index().query(vector=vector, top_k=limit, include_metadata=True,
+                           namespace=namespace(tenant), filter=acl)
+    
+    return [{'id': m.id, 'score': m.score, 'metadata': m.metadata or {}}
+            for m in result.matches]
+    
+def delete_document(tenant, ids):
+    
+    """
+    Deletes specified vector records from the tenant-specific Pinecone namespace.
+
+    Skips the deletion operation when no document IDs are provided.
+    """
+    
+    if ids:
+        index().delete(ids=ids, namespace=namespace(tenant))
+    
