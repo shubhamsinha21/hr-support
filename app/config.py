@@ -13,10 +13,12 @@ class Settings(BaseSettings):
     bedrock_chat_model:str='amazon.nova-lite-v1:0'
     
     embed_dim:int=1024
-    max_upload_bytes:int=10485760
+    max_upload_bytes:int=10485760 
+    # user may upload pdf or text or other files so there must be a fixed size allowed
+    # contant variable
     
     pinecone_api_key:str=''
-    pinecone_index_name:str='atlas-enterprise-ai-index'
+    pinecone_index_name:str='enterprise-knowldge-assistant'
     pinecone_cloud:str='aws'
     pinecone_region:str='us-east-1'
     pinecone_ready_timeout:int=180
