@@ -159,3 +159,39 @@ def ask(body:Ask,p:Principal=Depends(principal)):
         result['status']='guardrail_blocked'
         result['sources']=[]
     return {**result,'conversation_id':str(conversation_id)}
+
+@app.get('/api/conversations/{conversation_id}/messages')
+def conversation_messages(conversation_id:uuid.UUID,p:Principal=Depends(principal)):
+
+    """
+    Retrieves messages for a specific conversation.
+    Scopes the request to the current user's tenant.
+    """
+
+    return {'conversation_id':str(conversation_id),'messages':list_messages(p.tenant,conversation_id)}
+
+@app.post('/api/feedback')
+def feedback(body:Feedback,p:Principal=Depends(principal)):
+
+    """""
+    Stores user feedback and ratings in the database.
+    Associates each feedback entry with the current tenant and user.
+    """
+
+    with connection() as conn:
+        conn.execute('INSERT INTO feedback(tenant_id,actor,rating,note) VALUES (%s,%s,%s,%s)',
+                     (p.tenant,p.subject,body.rating,body.note))
+    return {'saved':True}
+
+@app.get('/api/admin/metrics')
+def metrics(p:Principal=Depends(principal)):
+    
+    """Retrieves document status and feedback statistics.
+    Returns tenant-specific metrics for the admin dashboard.
+    """
+
+    with connection() as conn:
+        docs=conn.execute('SELECT status,count(*) AS total FROM documents WHERE tenant_id=%s GROUP BY status',(p.tenant,)).fetchall()
+        fb=conn.execute('SELECT rating,count(*) AS total FROM feedback WHERE tenant_id=%s GROUP BY rating',(p.tenant,)).fetchall()
+    return {'documents':docs,'feedback':fb}
+
