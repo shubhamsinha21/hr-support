@@ -24,3 +24,15 @@ BASE=Path(__file__).resolve().parent
 app=FastAPI(title='Enterprise Knowledge Assistant',docs_url='/api/docs')
 app.mount('/static',StaticFiles(directory=BASE/'static'),name='static')
 templates=Jinja2Templates(directory=BASE/'templates')
+
+class Upload(BaseModel):
+    filename: str = Field(min_length=1, max_length=180)
+
+class Ask(BaseModel):
+    question:str = Field(min_length=3,max_length=2000)
+    conversation_id: uuid.UUID | None = None
+    
+class Feedback(BaseModel):
+    document_id: str | None = None
+    rating:int = Field(ge=-1, le=1)
+    note:str = Field(default='', max_length=500)
