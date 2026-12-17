@@ -23,7 +23,7 @@ def initialize():
     except Exception:
         log.exception("Rius initialization failed; application will continue without telemetry")
         
-def trae(name):
+def trace(name):
     """Decorate sync/async functions; never export arguments or return values."""
     def decorate(fn):
         try:
