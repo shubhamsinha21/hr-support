@@ -36,3 +36,15 @@ class Feedback(BaseModel):
     document_id: str | None = None
     rating:int = Field(ge=-1, le=1)
     note:str = Field(default='', max_length=500)
+    
+@app.get('/', response_class=HTMLResponse)
+def home(request:Request):
+    
+    """
+    Renders the home page using the index.html template.
+    Passes AWS region and demo mode information to the frontend.
+    """
+
+    return templates.TemplateResponse('index.html', {'request': request, 'region': settings().aws_region, 
+        'mode': 'single-workspace demo'})
+    
