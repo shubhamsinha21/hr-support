@@ -48,3 +48,46 @@ def home(request:Request):
     return templates.TemplateResponse('index.html', {'request': request, 'region': settings().aws_region, 
         'mode': 'single-workspace demo'})
     
+@app.get('/health/live')
+def live(): 
+    return {'status': 'alive'}
+
+@app.get('/health/ready')
+def ready():
+    
+    """
+    Checks database connectivity to confirm application readiness.
+    Returns ready status or raises HTTP 503 if the database is unavailable.
+    """
+    
+    try:
+        with connection() as conn: conn.execute('SELECT 1').fetchone()
+        return {'status': 'ready'}
+    except Exception as exc:
+        raise HTTPException(503, 'Database unavailable') from exc
+    
+@app.post('/api/documents/upload')
+def create_upload(body:Upload,p:Principal=Depends(principal)):
+    """
+    Creates a document record and generates a presigned S3 upload URL.
+    Validates file types and records the upload request for later ingestion.
+    """
+    
+    suffix=Path(body.filename).suffix.lower()
+    if suffix not in {'.pdf','.docx','.txt','.md'}:
+        raise HTTPException(400,'Allowed types: PDF, DOCX, TXT, MD')
+    
+    doc_id = str(uuid.uuid4())
+    key = f'tenants/{p.tenant}/incoming{doc_id}/v1{suffix}'
+    
+    with connection() as conn:
+        conn.execute('''INSERT INTO documents(id,tenant_id,title,owner_sub,allowed_groups,s3_key,status,current_version)
+                        VALUES (%s,%s,%s,%s,%s,%s,'pending',1)''',
+                        (doc_id,p.tenant,body.filename,p.subject,["workspace"],key))
+        audit(conn,p.subject,p.tenant,'upload_requested',{'document_id':doc_id})
+
+    # Browser PUTs to S3; a separate completion request triggers synchronous ingestion.
+
+    url=client('s3').generate_presigned_url('put_object',Params={'Bucket':settings().s3_bucket,
+        'Key':key,'ContentType':'application/octet-stream'},ExpiresIn=300)
+    return {'document_id':doc_id,'upload_url':url,'headers':{'Content-Type':'application/octet-stream'}}
