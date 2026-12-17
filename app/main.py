@@ -8,7 +8,7 @@ from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, Field
 from app.observability import initialize
 
-# from app.demo_context import principal, Principal
+from app.demo_context import principal, Principal
 
 from app.aws import client
 from app.config import settings
