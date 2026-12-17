@@ -91,3 +91,29 @@ def create_upload(body:Upload,p:Principal=Depends(principal)):
     url=client('s3').generate_presigned_url('put_object',Params={'Bucket':settings().s3_bucket,
         'Key':key,'ContentType':'application/octet-stream'},ExpiresIn=300)
     return {'document_id':doc_id,'upload_url':url,'headers':{'Content-Type':'application/octet-stream'}}
+
+
+class CompleteUpload(BaseModel):
+    document_id:uuid.UUID
+    
+@app.post('/api/documents/complete')
+def complete_upload(body:CompleteUpload,p:Principal=Depends(principal)):
+    
+    """
+    Completes a document upload and triggers S3 document ingestion.
+    Checks document ownership and status before starting the ingestion process.
+    """
+    
+    with connection() as conn:
+        row=conn.execute("""SELECT s3_key,status FROM documents WHERE id=%s AND tenant_id=%s""",
+                         (body.document_id,p.tenant)).fetchone()
+        
+    if not row: raise HTTPException(404,'Document not found')
+    if row['status']=='ready': return {'status':'ready'}
+    if row['status']=='processing': raise HTTPException(409,'Already processing')
+
+    try:
+        process_s3_key(row['s3_key'])
+    except Exception as exc:
+        raise HTTPException(502,'Ingestion failed. Check server logs and document status.') from exc
+    return {'status':'ready'}
