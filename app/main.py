@@ -195,3 +195,54 @@ def metrics(p:Principal=Depends(principal)):
         fb=conn.execute('SELECT rating,count(*) AS total FROM feedback WHERE tenant_id=%s GROUP BY rating',(p.tenant,)).fetchall()
     return {'documents':docs,'feedback':fb}
 
+# Defines the administrator's decision for a pending approval request.
+
+class ApprovalDecision(BaseModel):
+    approve:bool
+    
+@app.get('/api/approvals')
+def list_approvals(p:Principal=Depends(principal)):
+    
+    """
+    Retrieves recent approval requests for the current tenant.
+    Restricts access to administrators only.
+    """
+
+    if not p.admin: raise HTTPException(403,'Admin only')
+    with connection() as conn:
+        rows=conn.execute("SELECT id,requester,question,status,reviewer,created_at,reviewed_at FROM approvals WHERE tenant_id=%s ORDER BY created_at DESC LIMIT 100",(p.tenant,)).fetchall()
+    return {'approvals':rows}
+
+@app.post('/api/approvals/{approval_id}/decision')
+def decide(approval_id:uuid.UUID,body:ApprovalDecision,p:Principal=Depends(principal)):
+
+    """
+    Records an administrator's approval or rejection decision.
+    Updates the review details and audits the decision without executing actions.
+    """
+
+    if not p.admin: raise HTTPException(403,'Admin only')
+    
+    with connection() as conn:
+        row=conn.execute("UPDATE approvals SET status=%s,reviewer=%s,reviewed_at=now() WHERE id=%s AND tenant_id=%s AND status='pending' RETURNING id",('approved' if body.approve else 'rejected',p.subject,approval_id,p.tenant)).fetchone()
+        if not row: raise HTTPException(404,'Pending approval not found')
+        audit(conn,p.subject,p.tenant,'approval_decided',{'id':str(approval_id),'approved':body.approve})
+        
+    # Approval is a decision record only; it never automatically executes a destructive action.
+    return {'status':'approved' if body.approve else 'rejected','executed':False}
+
+@app.get('/api/admin/guardrails')
+def guardrail_metrics(p:Principal=Depends(principal)):
+    
+    """
+    Retrieves tenant-specific prompt and output guardrail event counts.
+    Restricts access to administrators and reports the active guardrail mode.
+    """
+    
+    if not p.admin: raise HTTPException(403,'Admin only')
+    
+    with connection() as conn:
+        rows=conn.execute("""SELECT action,count(*) AS total FROM audit_events
+            WHERE tenant_id=%s AND action IN ('guardrail_input_blocked','guardrail_output_blocked')
+            GROUP BY action ORDER BY action""",(p.tenant,)).fetchall()
+    return {'events':rows,'mode':'deterministic_demo','managed_bedrock_guardrails':False}
