@@ -1,102 +1,359 @@
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Atlas | Enterprise Knowledge</title>
-    <link rel="stylesheet" href="/static/css/styles.css?v=chat-scroll-1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090e1b" />
+
+    <title>IndexTrail | Enterprise Knowledge Assistant</title>
+
+    <link
+      rel="stylesheet"
+      href="/static/css/styles.css?v=indextrail-redesign-1"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
+
   <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
     <div class="shell">
       <aside class="sidebar">
-        <div class="logo">✦ <span>ATLAS</span><small>Enterprise AI</small></div>
-        <div class="eyebrow">WORKSPACE</div>
-        <button class="nav active" id="chatTab">◈ &nbsp; Knowledge chat</button>
-        <button class="nav" id="docsTab">▤ &nbsp; Documents</button
-        ><button class="nav" id="approvalTab">✓ &nbsp; Approvals</button
-        ><button class="nav" id="adminTab">◫ &nbsp; Metrics</button>
-        <div class="sidebottom">Single-workspace demo · No login</div>
-      </aside>
-      <main>
-        <header>
-          <div>
-            <span class="eyebrow">YOUR WORKSPACE / KNOWLEDGE</span>
-            <h1 id="heading">Ask your organization's knowledge</h1>
+        <div class="brand">
+          <div class="brand-mark">
+            <span class="brand-symbol">✳</span>
           </div>
-          <div class="pill">● AWS-powered</div>
-        </header>
-        <section id="chatView" class="panel">
-          <div class="hero">
-            <div class="spark">✦</div>
-            <h2>What can I help you find?</h2>
-            <p>
-              Ask questions about your approved documents. Every answer includes
-              its evidence.
-            </p>
-            <div class="suggestions">
-              <button data-q="What is our leave policy?">Leave policy ↗</button
-              ><button data-q="Summarize the onboarding process">
-                Onboarding ↗</button
-              ><button data-q="What are the IT security rules?">
-                IT security ↗
-              </button>
+
+          <div class="brand-copy">
+            <span class="brand-name">IndexTrail</span>
+            <span class="brand-caption">ENTERPRISE KNOWLEDGE</span>
+          </div>
+        </div>
+
+        <div class="workspace-switcher">
+          <div class="workspace-icon">W</div>
+          <div class="workspace-info">
+            <span class="workspace-label">Workspace</span>
+            <strong>Knowledge Hub</strong>
+          </div>
+          <span class="switcher-arrow">⌄</span>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="eyebrow">WORKSPACE</div>
+
+          <nav class="navigation">
+            <button class="nav active" id="chatTab">
+              <span class="nav-icon">◈</span>
+              <span>Knowledge chat</span>
+              <span class="nav-indicator"></span>
+            </button>
+
+            <button class="nav" id="docsTab">
+              <span class="nav-icon">▤</span>
+              <span>Documents</span>
+            </button>
+
+            <button class="nav" id="approvalTab">
+              <span class="nav-icon">✓</span>
+              <span>Approvals</span>
+            </button>
+
+            <button class="nav" id="adminTab">
+              <span class="nav-icon">◫</span>
+              <span>Metrics</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-status">
+            <span class="status-dot"></span>
+            <span>Services connected</span>
+          </div>
+
+          <div class="sidebar-footer">
+            <div class="footer-avatar">IT</div>
+            <div class="footer-user">
+              <strong>IndexTrail</strong>
+              <span>Demo workspace</span>
             </div>
+            <span class="footer-menu">···</span>
           </div>
-          <button type="button" id="newChat">+ New conversation</button>
-          <div id="messages" aria-live="polite"></div>
-          <form id="chatForm" class="composer">
-            <textarea
-              id="question"
-              rows="2"
-              placeholder="Ask a question about company knowledge..."
-              required
-            ></textarea
-            ><button type="submit">Send ↗</button>
-          </form>
-          <div class="hint">
-            Answers may be inaccurate. Verify source passages before taking
-            action.
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">
+            <span>Workspace</span>
+            <span class="breadcrumb-separator">/</span>
+            <strong id="heading">Knowledge Assistant</strong>
           </div>
-        </section>
-        <section id="docsView" class="panel hidden">
-          <h2>Knowledge library</h2>
-          <p>
-            Upload an approved PDF, DOCX, TXT or Markdown file. Use
-            non-sensitive demo documents only.
-          </p>
-          <form id="uploadForm">
-            <input
-              id="file"
-              type="file"
-              accept=".pdf,.docx,.txt,.md"
-              required
-            /><button>Upload document</button>
-          </form>
-          <div id="docs"></div>
-        </section>
-        <section id="approvalView" class="panel hidden">
-          <div class="section-header">
+
+          <div class="topbar-right">
+            <div class="system-pill">
+              <span class="status-dot"></span>
+              AWS powered
+            </div>
+            <div class="topbar-avatar">IT</div>
+          </div>
+        </header>
+
+        <!-- KNOWLEDGE CHAT -->
+        <section id="chatView" class="panel chat-panel">
+          <div class="chat-heading">
             <div>
-              <h2>Human-in-the-loop approvals</h2>
+              <div class="section-kicker">
+                <span class="kicker-line"></span>
+                INTELLIGENT KNOWLEDGE RETRIEVAL
+              </div>
+              <h1>Your knowledge, <span>within reach.</span></h1>
               <p>
-                Review pending requests. Approving records a decision only; no
-                document is deleted or exported.
+                Ask questions across your organization's documents.
+                Get contextual answers backed by relevant source evidence.
               </p>
             </div>
-            <button type="button" id="refreshApprovals">Refresh</button>
+
+            <button type="button" id="newChat" class="new-chat-button">
+              <span>＋</span> New conversation
+            </button>
           </div>
+
+          <div class="chat-workspace">
+            <div class="chat-welcome" id="welcomeArea">
+              <div class="welcome-icon">
+                <div class="welcome-icon-inner">✳</div>
+                <div class="welcome-orbit"></div>
+              </div>
+
+              <h2>Where should we start?</h2>
+              <p>
+                Explore your organization's knowledge with a simple question.
+              </p>
+
+              <div class="suggestions">
+                <button data-q="What is our leave policy?" class="suggestion-card">
+                  <span class="suggestion-icon suggestion-blue">◷</span>
+                  <span class="suggestion-content">
+                    <strong>Leave policy</strong>
+                    <small>Understand employee leave rules</small>
+                  </span>
+                  <span class="suggestion-arrow">↗</span>
+                </button>
+
+                <button
+                  data-q="Summarize the onboarding process"
+                  class="suggestion-card"
+                >
+                  <span class="suggestion-icon suggestion-purple">▤</span>
+                  <span class="suggestion-content">
+                    <strong>Onboarding process</strong>
+                    <small>Explore the employee journey</small>
+                  </span>
+                  <span class="suggestion-arrow">↗</span>
+                </button>
+
+                <button
+                  data-q="What are the IT security rules?"
+                  class="suggestion-card"
+                >
+                  <span class="suggestion-icon suggestion-green">⌘</span>
+                  <span class="suggestion-content">
+                    <strong>IT security</strong>
+                    <small>Find security guidelines</small>
+                  </span>
+                  <span class="suggestion-arrow">↗</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="messages" aria-live="polite"></div>
+          </div>
+
+          <div class="composer-area">
+            <form id="chatForm" class="composer">
+              <div class="composer-input-wrap">
+                <textarea
+                  id="question"
+                  rows="2"
+                  placeholder="Ask anything about your organization's knowledge..."
+                  required
+                ></textarea>
+
+                <div class="composer-bottom">
+                  <span class="composer-hint">
+                    <span class="keyboard-icon">↵</span>
+                    Answers grounded in your documents
+                  </span>
+
+                  <button type="submit" class="send-button">
+                    <span>Send message</span>
+                    <span class="send-icon">↗</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div class="disclaimer">
+              <span>ⓘ</span>
+              AI-generated responses may be inaccurate. Verify source evidence
+              before taking action.
+            </div>
+          </div>
+        </section>
+
+        <!-- DOCUMENTS -->
+        <section id="docsView" class="panel content-panel hidden">
+          <div class="page-heading">
+            <div>
+              <div class="section-kicker">
+                <span class="kicker-line"></span>
+                KNOWLEDGE MANAGEMENT
+              </div>
+              <h1>Your <span>document library.</span></h1>
+              <p>
+                Manage the documents that power your organization's knowledge
+                assistant.
+              </p>
+            </div>
+
+            <div class="page-icon">▤</div>
+          </div>
+
+          <div class="info-banner">
+            <span class="info-banner-icon">✦</span>
+            <div>
+              <strong>Build your knowledge base</strong>
+              <p>
+                Upload approved PDF, DOCX, TXT or Markdown documents.
+                Use non-sensitive demo documents only.
+              </p>
+            </div>
+          </div>
+
+          <div class="upload-card">
+            <div class="upload-card-heading">
+              <div>
+                <h2>Upload a document</h2>
+                <p>Add a document to your knowledge library.</p>
+              </div>
+              <span class="upload-icon">↑</span>
+            </div>
+
+            <form id="uploadForm">
+              <div class="file-input-wrap">
+                <span class="file-input-icon">▧</span>
+                <input
+                  id="file"
+                  type="file"
+                  accept=".pdf,.docx,.txt,.md"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="primary-button">
+                Upload document <span>↗</span>
+              </button>
+            </form>
+
+            <div class="upload-footnote">
+              Supported: PDF, DOCX, TXT, MD
+              <span>Maximum size: 10 MB</span>
+            </div>
+          </div>
+
+          <div class="library-heading">
+            <div>
+              <h2>Available documents</h2>
+              <p>Documents available to the knowledge assistant.</p>
+            </div>
+            <span class="library-label">LIBRARY</span>
+          </div>
+
+          <div id="docs" class="document-list"></div>
+        </section>
+
+        <!-- APPROVALS -->
+        <section id="approvalView" class="panel content-panel hidden">
+          <div class="page-heading">
+            <div>
+              <div class="section-kicker">
+                <span class="kicker-line"></span>
+                HUMAN-IN-THE-LOOP
+              </div>
+              <h1>Review & <span>approvals.</span></h1>
+              <p>
+                Review pending requests and record approval decisions.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              id="refreshApprovals"
+              class="secondary-button"
+            >
+              <span>↻</span> Refresh
+            </button>
+          </div>
+
+          <div class="approval-info">
+            <span>ⓘ</span>
+            Approving or rejecting a request records a decision only.
+            No document is deleted or exported.
+          </div>
+
           <div id="approvalSummary" role="status"></div>
-          <div id="approvalList" aria-live="polite"></div>
+          <div id="approvalList" class="approval-list" aria-live="polite"></div>
         </section>
-        <section id="adminView" class="panel hidden">
-          <h2>Workspace metrics</h2>
-          <pre id="metrics">Loading metrics...</pre>
-          <h2>Guardrail events</h2>
-          <pre id="guardrailMetrics">Loading guardrail metrics...</pre>
+
+        <!-- METRICS -->
+        <section id="adminView" class="panel content-panel hidden">
+          <div class="page-heading">
+            <div>
+              <div class="section-kicker">
+                <span class="kicker-line"></span>
+                SYSTEM OBSERVABILITY
+              </div>
+              <h1>Workspace <span>insights.</span></h1>
+              <p>
+                Monitor application activity and guardrail events.
+              </p>
+            </div>
+
+            <div class="page-icon">◫</div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="metric-icon metric-blue">◫</span>
+              <span class="metric-label">APPLICATION</span>
+              <h2>Runtime metrics</h2>
+              <p>Operational activity and usage data.</p>
+              <pre id="metrics">Loading metrics...</pre>
+            </div>
+
+            <div class="metric-card">
+              <span class="metric-icon metric-purple">⌘</span>
+              <span class="metric-label">SAFETY & CONTROL</span>
+              <h2>Guardrail events</h2>
+              <p>Input and output validation activity.</p>
+              <pre id="guardrailMetrics">Loading guardrail metrics...</pre>
+            </div>
+          </div>
         </section>
+
         <div id="toast" role="status"></div>
       </main>
     </div>
-    <script src="/static/js/app.js?v=chat-scroll-1"></script>
+
+    <script src="/static/js/app.js?v=indextrail-redesign-1"></script>
   </body>
 </html>
